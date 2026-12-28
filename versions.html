@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta charset="UTF-8">
+  <script>
+    if (location.pathname.startsWith('/teslastreak')) {
+      const b = document.createElement('base');
+      b.href = '/teslastreak/';
+      document.head.insertBefore(b, document.head.firstChild);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FSD version history from v11 to v15.2: first customer wave for each major version, the days between them, and the features that changed driving.">
+  <title>TeslaStreak • FSD Version History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-weight: 600; }
+    .tesla-red { color: #cc0000; }
+    .metric { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <nav class="border-b border-white/10 bg-zinc-950/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-x-3">
+        <i class="fa-solid fa-car-side text-3xl tesla-red" aria-hidden="true"></i>
+        <div>
+          <span class="font-semibold text-2xl tracking-tight font-display">TeslaStreak</span>
+          <span class="ml-2 text-[10px] px-2 py-px rounded bg-red-500/10 text-red-400 font-mono">DEMO</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-x-4 sm:gap-x-6 text-sm">
+        <a href="https://bennettwells.net/projects" class="text-zinc-400 hover:text-white transition">← Projects</a>
+        <a href="index.html#stats" class="hidden sm:inline hover:text-white transition">Stats</a>
+        <a href="versions.html" class="hover:text-white transition text-white" aria-current="page">Versions</a>
+        <a href="index.html#simulator" class="hover:text-white transition">Simulator</a>
+        <a href="https://github.com/bennettwellsnet/teslastreak" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-1.5 text-zinc-400 hover:text-white">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-6">
+    <div class="max-w-3xl">
+      <div class="uppercase text-red-400 text-xs tracking-[2px] font-semibold mb-2">FSD progression · v11 to v15</div>
+      <h1 class="text-5xl sm:text-6xl font-semibold tracking-tighter font-display leading-none mb-4">
+        What each version actually added
+      </h1>
+      <p class="text-xl sm:text-2xl text-zinc-400 mb-6">
+        First customer wave for v11 through v15.2, the days between major versions, and the feature jumps in between. Always supervise FSD (Supervised).
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#jumps" class="px-6 py-3 bg-red-600 hover:bg-red-500 transition text-white rounded-2xl font-semibold">Major jumps</a>
+        <a href="#timeline" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Release list</a>
+        <a href="index.html" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Streak demo</a>
+      </div>
+    </div>
+
+    <div class="mt-8 max-w-4xl bg-zinc-900/80 border border-amber-500/20 rounded-2xl p-4 sm:p-5" role="note">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+        <div class="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/20">First wave</div>
+        <div>
+          <div class="text-sm text-zinc-200 font-medium">Snapshot · <span data-history-as-of>December 28, 2026</span></div>
+          <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Dates are when a build first reached customers, compiled from Tesla release notes. A wave is not the day every car updated. Builds that only repeated earlier notes are left out. The 25× and 20% figures are Tesla’s claims. Not affiliated with Tesla.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
+    <div id="version-summary" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    <div id="version-scale" class="mt-8 hidden sm:block"></div>
+  </div>
+
+  <div id="jumps" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-2">Major version jumps</h2>
+    <p class="text-sm text-zinc-400 mb-5 max-w-2xl">The gap is the number of days between first customer waves. v13 and v15 are HW4-only. HW3 skipped v13 and is still on v14 Lite.</p>
+    <div id="version-jumps" class="bg-zinc-900 border border-white/10 rounded-3xl p-4 sm:p-5"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-2">Same ideas, across versions</h2>
+    <p class="text-sm text-zinc-400 mb-5 max-w-2xl">Four threads that run from the single stack to v15.2. Parking, hardware, and the driver display changed on different schedules than the version number.</p>
+    <div id="version-threads" class="grid md:grid-cols-2 gap-4"></div>
+  </div>
+
+  <div id="timeline" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-2xl font-semibold mb-1">Releases that changed driving</h2>
+        <p class="text-sm text-zinc-400">Filter by the computer that received the build. “HW3 + HW4” means the release applied to both.</p>
+      </div>
+      <div class="flex gap-2" role="group" aria-label="Filter by hardware">
+        <button type="button" data-hw-filter="all" class="px-3 py-1.5 rounded-full border border-white/15 text-sm">All</button>
+        <button type="button" data-hw-filter="hw4" class="px-3 py-1.5 rounded-full border border-white/15 text-sm">HW4</button>
+        <button type="button" data-hw-filter="hw3" class="px-3 py-1.5 rounded-full border border-white/15 text-sm">HW3</button>
+      </div>
+    </div>
+    <div id="version-timeline" class="space-y-10"></div>
+    <p id="version-empty" class="hidden text-sm text-zinc-400">No releases match this computer.</p>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10 text-xs text-zinc-400 space-y-2">
+    <p><strong>About this page:</strong> Static snapshot as of <span data-history-as-of>December 28, 2026</span>. Source for the wave dates: <a href="https://teslanorth.com/tesla-fsd-release-history/" class="underline" target="_blank" rel="noopener noreferrer">TeslaNorth’s FSD release history</a>, which compiles Tesla release notes. v15 features also follow the <a href="https://selfdrivingupdates.com/systems/tesla-fsd-supervised/versions/15-2/" class="underline" target="_blank" rel="noopener noreferrer">FSD 15.2 notes</a>. Always supervise. Not affiliated with Tesla.</p>
+    <p>
+      <a href="index.html" class="underline">Streak demo</a>
+      • <a href="https://www.tesla.com/fsd/safety" class="underline" target="_blank" rel="noopener noreferrer">Tesla safety report</a>
+      • <a href="https://github.com/bennettwellsnet/teslastreak" class="underline" target="_blank" rel="noopener noreferrer">Repo</a>
+    </p>
+  </div>
+
+  <script type="module" src="js/versions-page.js"></script>
+</body>
+</html>
