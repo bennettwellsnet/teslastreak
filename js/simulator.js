@@ -1,55 +1,70 @@
 /**
  * Safety-first streak simulator with drive scenarios.
- * Illustrative only — not predictive of real FSD risk.
+ * The FSD v15 checkbox is a small demo discount for features aimed at that
+ * scenario. It does not apply Tesla's 25× critical-intervention claim.
  */
 
 export const SCENARIOS = {
   highway: {
     id: 'highway',
     label: 'Highway commute',
-    short: 'Highway',
-    description: 'Mostly freeways / limited access roads, fewer tight edges.',
+    description: 'Mostly freeways and limited-access roads, fewer tight edges.',
     baseRisk: 0.045,
     tipWeight: 0.012,
+    v15Cut: 0.01,
     defaultPlanned: 45,
-    note: 'Highways are often where long streaks build. Still supervise: hard brakes, cut-ins, and work zones can appear suddenly.',
+    note: 'Highways are where long streaks build. Hard brakes, cut-ins, and work zones still show up without warning.',
+    v15Note:
+      'v15 demo cut covers speed profiles, school zones, weather, and speed-camera slowdown. It is a few points, not a 25× fleet claim.',
     tips: {
-      parking: { label: 'Take over early if you exit into lots / Superchargers', default: true, weight: 1 },
-      chill: { label: 'Use Chill / calmer profile on long highway legs', default: true, weight: 1.2 },
-      pass: { label: 'Accelerator tap to pass instead of waiting', default: true, weight: 0.8 },
-      construction: { label: 'Manually handle construction if it appears', default: false, weight: 1.1 },
+      chill: { label: 'Use a calmer profile on long highway legs', default: true, weight: 1.2 },
+      pass: { label: 'Tap the accelerator to pass instead of waiting', default: true, weight: 0.8 },
+      construction: { label: 'Drive any work zone yourself if one appears', default: false, weight: 1.1 },
+    },
+    v15Tips: {
+      cameras: { label: 'Let speed-camera and school-zone slowdowns happen', default: true, weight: 1.2 },
+      reality: { label: 'Check Reality View before a lane change you would not make', default: true, weight: 0.8 },
     },
   },
   city: {
     id: 'city',
     label: 'City + parking',
-    short: 'City + parking',
-    description: 'Urban streets, unprotected turns, lots and garages.',
+    description: 'Urban streets, unprotected turns, lots, and garages.',
     baseRisk: 0.14,
     tipWeight: 0.02,
+    v15Cut: 0.03,
     defaultPlanned: 25,
-    note: 'Parking lots and garages are the #1 streak-breakers in community reports. Taking over early is a win, not a failure.',
+    note: 'Parking lots and garages are still the streak breakers owners talk about. An early takeover is a win.',
+    v15Note:
+      'v15 demo cut covers parking history, Tap to Go, learned routing, and hazard detection. Lots can still require a takeover.',
     tips: {
-      parking: { label: 'Take over early in parking lots / garages', default: true, weight: 1.5 },
+      parking: { label: 'Take over early if the lot or garage looks wrong', default: true, weight: 1.4 },
       chill: { label: 'Calmer profile in dense traffic', default: false, weight: 0.7 },
-      pass: { label: 'Pass only when clearly safe', default: false, weight: 0.6 },
-      construction: { label: 'Avoid complex nav edges manually if needed', default: true, weight: 1 },
+      nav: { label: 'Fix a bad route before the turn, not during it', default: true, weight: 1 },
+    },
+    v15Tips: {
+      tap: { label: 'Use Tap to Go or parking history instead of a late grab', default: true, weight: 1.5 },
+      hazards: { label: 'Let debris, animal, and standing-water detection work when it is clearly working', default: true, weight: 0.8 },
     },
   },
   construction: {
     id: 'construction',
     label: 'Construction / work zone',
-    short: 'Work zone',
-    description: 'Temp lanes, cones, flaggers, messy navigation.',
+    description: 'Temporary lanes, cones, flaggers, and messy navigation.',
     baseRisk: 0.22,
     tipWeight: 0.025,
+    v15Cut: 0.012,
     defaultPlanned: 15,
-    note: 'Work zones change daily. Manual driving through cones and temporary lanes is often the safer, smarter call — even if the streak resets.',
+    note: 'Work zones change daily. Driving the cones yourself is often the better call, even if the streak resets.',
+    v15Note:
+      'v15 detection covers potholes, debris, and standing water on the edges. It does not claim to solve cones, flaggers, or a lane that moved overnight.',
     tips: {
-      parking: { label: 'Take over for related lot/staging areas', default: true, weight: 1 },
-      chill: { label: 'Slow / calm profile if you stay on FSD briefly', default: true, weight: 0.9 },
-      pass: { label: 'Do not “force” progress in cones', default: true, weight: 1.2 },
-      construction: { label: 'Prefer manual through the work zone', default: true, weight: 1.8 },
+      construction: { label: 'Prefer manual through the cones and flaggers', default: true, weight: 1.8 },
+      pass: { label: 'Do not force progress inside the work zone', default: true, weight: 1.2 },
+      chill: { label: 'Slow profile if you stay on FSD for a short stretch', default: true, weight: 0.8 },
+    },
+    v15Tips: {
+      edges: { label: 'Let pothole and standing-water detection handle the edges only', default: true, weight: 0.6 },
     },
   },
 };
@@ -63,14 +78,23 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function isV15(form) {
+  return Boolean(form.querySelector('#fsd-v15')?.checked);
+}
+
 function getSelectedScenarioId(form) {
   const checked = form.querySelector('input[name="scenario"]:checked');
   return checked?.value && SCENARIOS[checked.value] ? checked.value : 'highway';
 }
 
-function renderTipCheckboxes(container, scenario) {
+function activeTips(scenario, v15) {
+  return { ...scenario.tips, ...(v15 ? scenario.v15Tips : {}) };
+}
+
+function renderTipCheckboxes(container, scenario, v15) {
   if (!container) return;
-  container.innerHTML = Object.entries(scenario.tips)
+  const tips = activeTips(scenario, v15);
+  container.innerHTML = Object.entries(tips)
     .map(
       ([key, tip]) => `
       <label class="flex items-start gap-2 cursor-pointer">
@@ -87,12 +111,10 @@ function updateScenarioUI(form, scenario) {
   const tipsEl = document.getElementById('sim-tips');
   if (desc) desc.textContent = scenario.description;
   if (planned && document.activeElement !== planned) {
-    // Only auto-fill default when switching scenarios if user hasn't just typed
     planned.value = String(scenario.defaultPlanned);
   }
-  renderTipCheckboxes(tipsEl, scenario);
+  renderTipCheckboxes(tipsEl, scenario, isV15(form));
 
-  // Highlight selected scenario card
   form.querySelectorAll('[data-scenario-card]').forEach((card) => {
     const on = card.getAttribute('data-scenario-card') === scenario.id;
     card.classList.toggle('ring-2', on);
@@ -113,36 +135,42 @@ export function initSimulator() {
   const noteBox = document.getElementById('sim-scenario-note');
   const assumeBox = document.getElementById('sim-assumptions');
 
-  // Scenario change
   form.querySelectorAll('input[name="scenario"]').forEach((input) => {
     input.addEventListener('change', () => {
-      const sc = SCENARIOS[getSelectedScenarioId(form)];
-      updateScenarioUI(form, sc);
+      updateScenarioUI(form, SCENARIOS[getSelectedScenarioId(form)]);
       if (resultEl) resultEl.classList.add('hidden');
     });
   });
 
-  // Initial UI
+  const v15Toggle = form.querySelector('#fsd-v15');
+  if (v15Toggle) {
+    v15Toggle.addEventListener('change', () => {
+      updateScenarioUI(form, SCENARIOS[getSelectedScenarioId(form)]);
+      if (resultEl) resultEl.classList.add('hidden');
+    });
+  }
+
   updateScenarioUI(form, SCENARIOS.highway);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const scenario = SCENARIOS[getSelectedScenarioId(form)];
+    const v15On = isV15(form);
     const currentMiles = parseInt(document.getElementById('current-miles').value, 10) || 0;
     const plannedMiles = parseInt(document.getElementById('planned-miles').value, 10) || 0;
 
     let tipScore = 0;
     let maxTipScore = 0;
-    form.querySelectorAll('#sim-tips input[type="checkbox"]').forEach((cb) => {
-      const w = parseFloat(cb.dataset.tipWeight) || 1;
-      maxTipScore += w;
-      if (cb.checked) tipScore += w;
+    form.querySelectorAll('#sim-tips input[type="checkbox"]').forEach((box) => {
+      const weight = parseFloat(box.dataset.tipWeight) || 1;
+      maxTipScore += weight;
+      if (box.checked) tipScore += weight;
     });
 
-    // Illustrative model: scenario base risk reduced by weighted tips
     const tipRatio = maxTipScore > 0 ? tipScore / maxTipScore : 0;
-    const reduction = tipRatio * scenario.tipWeight * 4; // scale so full tips meaningfully help
-    const projectedRisk = Math.min(0.85, Math.max(0.02, scenario.baseRisk - reduction));
+    const reduction = tipRatio * scenario.tipWeight * 4;
+    const v15Cut = v15On ? scenario.v15Cut : 0;
+    const projectedRisk = Math.min(0.85, Math.max(0.02, scenario.baseRisk - reduction - v15Cut));
     const milesAdded = Math.round(plannedMiles * (1 - projectedRisk));
     const projectedStreak = currentMiles + milesAdded;
     const riskPercent = Math.round(projectedRisk * 100);
@@ -150,24 +178,32 @@ export function initSimulator() {
     if (streakDisplay) streakDisplay.textContent = projectedStreak.toLocaleString();
     if (riskDisplay) {
       riskDisplay.textContent = `${riskPercent}%`;
-      riskDisplay.classList.toggle('text-amber-400', riskPercent >= 15);
+      riskDisplay.classList.toggle('text-amber-400', riskPercent >= 15 && riskPercent < 25);
       riskDisplay.classList.toggle('text-red-400', riskPercent >= 25);
       riskDisplay.classList.toggle('text-zinc-100', riskPercent < 15);
     }
     if (resultEl) resultEl.classList.remove('hidden');
 
     if (noteBox) {
-      noteBox.innerHTML = `<strong class="text-zinc-200">${escapeHtml(scenario.label)}:</strong> ${escapeHtml(scenario.note)}`;
+      const extra = v15On ? ` ${scenario.v15Note}` : '';
+      noteBox.innerHTML = `<strong class="text-zinc-200">${escapeHtml(scenario.label)}:</strong> ${escapeHtml(scenario.note + extra)}`;
     }
     if (assumeBox) {
-      assumeBox.textContent = `Assumptions (demo only): base risk ${(scenario.baseRisk * 100).toFixed(0)}% for this scenario; tips reduced it to ${riskPercent}%. Projected +${milesAdded.toLocaleString()} mi this drive. Not real FSD telemetry.`;
+      const floored = scenario.baseRisk - reduction - v15Cut < 0.02;
+      const cutPoints = Math.round(scenario.v15Cut * 100);
+      const v15Line = v15On
+        ? ` FSD v15 demo cut is ${cutPoints} point${cutPoints === 1 ? '' : 's'} on this scenario, before the 2% floor. That cut is not Tesla's 25× claim.`
+        : ' FSD v15 assist is off, so no version discount is applied.';
+      const floorLine = floored
+        ? ' Result sits on the 2% demo floor, so a further version cut does not lower it.'
+        : '';
+      assumeBox.textContent = `Assumptions (demo only): base risk ${Math.round(scenario.baseRisk * 100)}% for this scenario; habits and the version toggle brought it to ${riskPercent}%. Projected +${milesAdded.toLocaleString()} mi this drive.${v15Line}${floorLine} Not real FSD telemetry.`;
     }
     if (tipBox) {
-      const safetyLine =
+      tipBox.textContent =
         riskPercent >= 20
-          ? 'High-friction drive — prioritizing smart takeovers beats protecting the number.'
-          : 'Lower-friction drive — still supervise every mile; the streak is a metric, not a goal.';
-      tipBox.textContent = safetyLine;
+          ? 'High-friction drive. An early takeover beats protecting the number.'
+          : 'Lower-friction drive. Still supervise every mile. The streak is a metric.';
     }
   });
 
@@ -176,9 +212,9 @@ export function initSimulator() {
     resetBtn.addEventListener('click', () => {
       if (resultEl) resultEl.classList.add('hidden');
       form.reset();
-      // re-check default scenario
       const highway = form.querySelector('input[name="scenario"][value="highway"]');
       if (highway) highway.checked = true;
+      if (v15Toggle) v15Toggle.checked = true;
       updateScenarioUI(form, SCENARIOS.highway);
       document.getElementById('current-miles').value = '1200';
     });

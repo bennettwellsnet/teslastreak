@@ -14,7 +14,7 @@ export function initFeed() {
   const filterInput = document.getElementById('feed-filter');
   if (!container) return;
 
-  let currentPosts = [...examplePosts];
+  const currentPosts = [...examplePosts];
 
   function render(posts) {
     container.innerHTML = '';
@@ -47,10 +47,10 @@ export function initFeed() {
     filterInput.addEventListener('input', () => {
       const term = filterInput.value.toLowerCase().trim();
       const filtered = currentPosts.filter(
-        (p) =>
-          p.text.toLowerCase().includes(term) ||
-          (p.highlight || '').toLowerCase().includes(term) ||
-          (p.user || '').toLowerCase().includes(term),
+        (post) =>
+          post.text.toLowerCase().includes(term) ||
+          (post.highlight || '').toLowerCase().includes(term) ||
+          (post.user || '').toLowerCase().includes(term),
       );
       render(filtered);
     });
@@ -64,7 +64,7 @@ export function initFeed() {
         filterInput.dispatchEvent(new Event('input'));
       }
       const original = btn.textContent;
-      btn.textContent = 'Filtered ✓';
+      btn.textContent = 'Filtered';
       setTimeout(() => {
         btn.textContent = original;
       }, 1500);
