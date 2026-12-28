@@ -11,8 +11,8 @@
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FSD 15 streak demo: Tesla's latest safety rates, the 25x critical-intervention claim with its missing baseline, and the v15 features aimed at fewer takeovers. Always supervise FSD (Supervised).">
-  <title>TeslaStreak • FSD 15 Stats & Intervention Features</title>
+  <meta name="description" content="City driving became an end-to-end network on January 21, 2024. Quarterly FSD collision rates, the 25× claim with no published baseline, and the v15 features. Always supervise.">
+  <title>TeslaStreak • FSD Version History</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
   <style>
@@ -21,8 +21,6 @@
     .font-display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-weight: 600; }
     .tesla-red { color: #cc0000; }
     .metric { font-variant-numeric: tabular-nums; }
-    .post-card { transition: transform .1s ease; }
-    .post-card:hover { transform: translateY(-1px); }
     details summary::-webkit-details-marker { display: none; }
     details summary { list-style: none; }
   </style>
@@ -40,9 +38,8 @@
       <div class="flex items-center gap-x-4 sm:gap-x-6 text-sm">
         <a href="https://bennettwells.net/projects" class="text-zinc-400 hover:text-white transition">← Projects</a>
         <a href="#stats" class="hidden sm:inline hover:text-white transition">Stats</a>
-        <a href="#v15" class="hidden sm:inline hover:text-white transition">FSD 15</a>
+        <a href="#v15" class="hover:text-white transition">FSD 15</a>
         <a href="versions.html" class="hover:text-white transition">Versions</a>
-        <a href="#simulator" class="hover:text-white transition">Simulator</a>
         <a href="https://github.com/bennettwellsnet/teslastreak" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-1.5 text-zinc-400 hover:text-white">
           <i class="fa-brands fa-github" aria-hidden="true"></i>
           <span class="hidden sm:inline">GitHub</span>
@@ -53,60 +50,61 @@
 
   <div class="max-w-6xl mx-auto px-6 pt-10 pb-6">
     <div class="max-w-3xl">
-      <div class="uppercase text-red-400 text-xs tracking-[2px] font-semibold mb-2">FSD 15 · safety-first streak demo</div>
-      <h1 class="text-5xl sm:text-6xl font-semibold tracking-tighter font-display leading-none mb-4">
-        Fewer interventions. Same job: supervise.
+      <div class="uppercase text-red-400 text-xs tracking-[2px] font-semibold mb-2">FSD progression</div>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tighter font-display leading-tight mb-4">
+        City driving became a neural network on January 21, 2024.
       </h1>
-      <p class="text-xl sm:text-2xl text-zinc-400 mb-6">
-        Newer FSD 15 rates, the features aimed at the takeovers that break a streak, and a simulator that does not pretend the 25× claim is your next drive.
+      <p class="text-lg sm:text-xl text-zinc-400 mb-6">
+        v12.1.2 replaced more than 300,000 lines of city-street C++ with one end-to-end network. Highways stayed on the v11 rules until October 8, 2024 on HW4, and December 30, 2024 on HW3.
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="#v15" class="px-6 py-3 bg-red-600 hover:bg-red-500 transition text-white rounded-2xl font-semibold">FSD 15 features</a>
-        <a href="#stats" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Compare sources</a>
-        <a href="versions.html" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Version history</a>
-        <a href="#simulator" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Try the simulator</a>
+        <a href="versions.html" class="px-6 py-3 bg-red-600 hover:bg-red-500 transition text-white rounded-2xl font-semibold">Version history</a>
+        <a href="#stats" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">Safety rates</a>
+        <a href="#v15" class="px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl font-semibold">FSD 15 features</a>
       </div>
-      <div id="hero-tip" class="mt-4 text-xs text-zinc-500 italic"></div>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-3 gap-3 max-w-4xl">
+      <article class="bg-zinc-900 border border-white/10 rounded-3xl p-4">
+        <div class="text-[10px] uppercase tracking-wider text-zinc-500">Through v11</div>
+        <div class="mt-2 text-sm font-semibold text-zinc-100">City rules · highway rules</div>
+        <p class="mt-1 text-xs text-zinc-400 leading-relaxed">One hand-written stack for city streets and highways, from the November 11, 2022 wave.</p>
+      </article>
+      <article class="bg-zinc-900 border border-white/10 rounded-3xl p-4">
+        <div class="text-[10px] uppercase tracking-wider text-zinc-500">v12.1.2 · January 21, 2024</div>
+        <div class="mt-2 text-sm font-semibold text-zinc-100">City network · highway rules</div>
+        <p class="mt-1 text-xs text-zinc-400 leading-relaxed">City driving is an end-to-end network. Highways still use the v11 rules.</p>
+      </article>
+      <article class="bg-zinc-900 border border-white/10 rounded-3xl p-4">
+        <div class="text-[10px] uppercase tracking-wider text-zinc-500">v12.5.6 and v12.6</div>
+        <div class="mt-2 text-sm font-semibold text-zinc-100">City network · highway network</div>
+        <p class="mt-1 text-xs text-zinc-400 leading-relaxed">October 8, 2024 on HW4. December 30, 2024 on HW3.</p>
+      </article>
     </div>
 
     <div id="snapshot-banner" class="mt-8 max-w-4xl bg-zinc-900/80 border border-amber-500/20 rounded-2xl p-4 sm:p-5" role="note"></div>
   </div>
 
   <div id="stats" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
-    <div class="mb-8">
-      <h2 class="text-2xl font-semibold mb-2">Two kinds of numbers</h2>
-      <p class="text-sm text-zinc-400 max-w-2xl">
-        Tesla’s crash chart and an owner’s streak counter answer different questions. The FSD 15 “25×” line is a third question, and it lives in the next section so it does not get mixed in.
-        Snapshot date: <span data-snapshot-as-of class="text-zinc-300">—</span>.
+    <div class="mb-6 max-w-3xl">
+      <h2 class="text-2xl font-semibold mb-2">Quarterly collision rates</h2>
+      <p class="text-sm text-zinc-400">
+        Tesla’s latest quarterly Vehicle Safety Report. The running mileage counter stays on
+        <a href="https://www.tesla.com/fsd/safety" class="underline hover:text-zinc-300" target="_blank" rel="noopener noreferrer">tesla.com/fsd/safety</a>,
+        because a copied total goes stale. Snapshot date: <span data-snapshot-as-of class="text-zinc-300">—</span>.
       </p>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
-      <section aria-labelledby="company-heading">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/25">Company published</span>
-          <h3 id="company-heading" class="text-lg font-semibold text-zinc-100">Tesla FSD Safety Report</h3>
-        </div>
-        <p class="text-xs text-zinc-500 mb-4">
-          Fleet miles and collision rates from Tesla. Useful for company claims. Not a single driver’s streak, and not the v15 intervention claim.
-          <a href="https://www.tesla.com/fsd/safety" class="underline hover:text-zinc-300" target="_blank" rel="noopener noreferrer">tesla.com/fsd/safety</a>
-        </p>
-        <div id="company-stats" class="grid sm:grid-cols-2 gap-3"></div>
-      </section>
+    <div id="company-stats" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
-      <section aria-labelledby="community-heading">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Owner reported</span>
-          <h3 id="community-heading" class="text-lg font-semibold text-zinc-100">Community streaks and themes</h3>
-        </div>
-        <p class="text-xs text-zinc-500 mb-4">
-          How owners talk about intervention-free miles. Selection bias is real. Treat this as anecdotes, not fleet telemetry.
-        </p>
-        <div id="community-stats" class="grid sm:grid-cols-2 gap-3"></div>
-      </section>
+    <div class="mt-6 max-w-3xl bg-zinc-900 border border-white/10 rounded-3xl p-5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Owner posts</div>
+      <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+        Owners still describe long drives with few takeovers. Those posts are anecdotes. They are not a fleet rate, and they are not a measurement of v15.
+      </p>
     </div>
 
-    <div class="mt-6 text-xs text-amber-400">Streak counters reward hesitation. Intervene whenever you should.</div>
+    <div class="mt-4 text-xs text-amber-400">Intervene whenever you should.</div>
   </div>
 
   <div id="v15" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
@@ -125,131 +123,13 @@
     </p>
   </div>
 
-  <div id="feed" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-      <div>
-        <h2 class="text-2xl font-semibold">Themes, not a live feed</h2>
-        <p class="text-sm text-zinc-400">Short composites of the v15 discussion and the release notes. <strong class="text-zinc-300 font-medium">Not a live X API feed</strong>, and not quotes from named accounts.</p>
-      </div>
-      <input id="feed-filter" placeholder="Filter themes..." class="bg-zinc-900 border border-white/10 rounded-2xl px-4 py-2 text-sm w-full sm:w-64">
-    </div>
-
-    <div id="x-feed" class="grid md:grid-cols-2 gap-4 mb-6"></div>
-
-    <div class="text-xs text-zinc-400 flex flex-wrap gap-x-3 gap-y-1">
-      Filter shortcuts:
-      <button type="button" data-x-search="parking" class="underline hover:text-white">parking</button>
-      <button type="button" data-x-search="25" class="underline hover:text-white">25× claim</button>
-      <button type="button" data-x-search="v15" class="underline hover:text-white">v15</button>
-      <button type="button" data-x-search="work zone" class="underline hover:text-white">work zone</button>
-      <button type="button" data-x-search="camera" class="underline hover:text-white">speed camera</button>
-    </div>
-  </div>
-
-  <div id="simulator" class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
-    <h2 class="text-2xl font-semibold mb-2">Streak simulator</h2>
-    <p class="text-sm text-zinc-400 mb-6">Illustrative only. Turning on FSD v15 applies a small demo discount for features aimed at that scenario. It does not multiply your streak by 25.</p>
-
-    <div class="bg-zinc-900 border border-white/10 rounded-3xl p-6">
-      <form id="streak-sim" class="space-y-6">
-        <label class="flex items-start gap-3 cursor-pointer border border-emerald-500/30 bg-emerald-500/5 rounded-2xl p-4">
-          <input type="checkbox" id="fsd-v15" checked class="mt-1 accent-emerald-500">
-          <span>
-            <span class="font-semibold text-sm">This car is on FSD v15 (HW4)</span>
-            <span class="block text-[11px] text-zinc-400 mt-1">Adds the v15 habits for this scenario and a small risk cut. Uncheck to compare with the older habit set. The 25× claim is not applied.</span>
-          </span>
-        </label>
-
-        <fieldset>
-          <legend class="text-xs text-zinc-400 mb-3 uppercase tracking-wider">Drive scenario</legend>
-          <div class="grid sm:grid-cols-3 gap-3">
-            <label data-scenario-card="highway" class="cursor-pointer border border-white/10 rounded-2xl p-4 transition hover:bg-white/5">
-              <div class="flex items-center gap-2 mb-1">
-                <input type="radio" name="scenario" value="highway" checked class="accent-emerald-500">
-                <span class="font-semibold text-sm">Highway commute</span>
-              </div>
-              <p class="text-[11px] text-zinc-500 pl-6">Speed profiles, cameras, longer legs</p>
-            </label>
-            <label data-scenario-card="city" class="cursor-pointer border border-white/10 rounded-2xl p-4 transition hover:bg-white/5">
-              <div class="flex items-center gap-2 mb-1">
-                <input type="radio" name="scenario" value="city" class="accent-emerald-500">
-                <span class="font-semibold text-sm">City + parking</span>
-              </div>
-              <p class="text-[11px] text-zinc-500 pl-6">Tap to Go, history, higher takeovers</p>
-            </label>
-            <label data-scenario-card="construction" class="cursor-pointer border border-white/10 rounded-2xl p-4 transition hover:bg-white/5">
-              <div class="flex items-center gap-2 mb-1">
-                <input type="radio" name="scenario" value="construction" class="accent-emerald-500">
-                <span class="font-semibold text-sm">Construction / work zone</span>
-              </div>
-              <p class="text-[11px] text-zinc-500 pl-6">Debris detection helps. Cones still manual</p>
-            </label>
-          </div>
-          <p id="scenario-desc" class="mt-3 text-xs text-zinc-400"></p>
-        </fieldset>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1" for="current-miles">Current streak (miles)</label>
-              <input id="current-miles" type="number" min="0" value="1200" class="w-full bg-black border border-white/10 rounded-2xl px-4 py-2.5 text-lg font-semibold">
-            </div>
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1" for="planned-miles">Planned miles this drive</label>
-              <input id="planned-miles" type="number" min="0" value="45" class="w-full bg-black border border-white/10 rounded-2xl px-4 py-2.5 text-lg font-semibold">
-            </div>
-          </div>
-
-          <div>
-            <div class="text-xs text-zinc-400 mb-2">Habits for this scenario</div>
-            <div class="space-y-2 text-sm" id="sim-tips"></div>
-          </div>
-        </div>
-
-        <div>
-          <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 rounded-2xl font-semibold">Calculate projected streak</button>
-          <button type="button" id="sim-reset" class="mt-2 text-xs text-zinc-400 hover:text-white w-full">Reset</button>
-        </div>
-      </form>
-
-      <div id="sim-result" class="hidden mt-6 pt-6 border-t border-white/10 space-y-4">
-        <div class="grid grid-cols-2 gap-4 text-center">
-          <div>
-            <div class="text-xs text-zinc-400">PROJECTED SAFE STREAK</div>
-            <div id="sim-streak" class="text-5xl font-semibold metric text-emerald-400">—</div>
-            <div class="text-xs">miles (illustrative)</div>
-          </div>
-          <div>
-            <div class="text-xs text-zinc-400">SCENARIO RISK (DEMO)</div>
-            <div id="sim-risk" class="text-5xl font-semibold metric">—</div>
-            <div id="sim-tip" class="text-xs text-amber-400 mt-2 px-2"></div>
-          </div>
-        </div>
-        <div id="sim-scenario-note" class="text-sm text-zinc-300 bg-black/40 border border-white/5 rounded-2xl p-4 leading-relaxed"></div>
-        <p id="sim-assumptions" class="text-[10px] text-zinc-500"></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10">
-    <div class="flex items-center justify-between mb-3 gap-3">
-      <h2 class="text-2xl font-semibold">Safety-first checklist</h2>
-      <div id="checklist-label" class="text-xs text-emerald-400 font-mono shrink-0">0/7 tips followed (0%)</div>
-    </div>
-    <div class="bg-zinc-900 border border-white/10 rounded-3xl p-5">
-      <div id="streak-checklist" class="space-y-1"></div>
-      <div class="h-2 bg-zinc-800 rounded mt-4 overflow-hidden"><div id="checklist-progress" class="h-2 bg-emerald-500 transition-all" style="width:0%"></div></div>
-    </div>
-    <div class="text-[10px] text-amber-400 mt-2">Use the new features to take over earlier and more precisely. Do not use them as a reason to wait.</div>
-  </div>
-
   <div class="max-w-6xl mx-auto px-6 py-8 border-t border-white/10 text-xs text-zinc-400 space-y-2">
-    <p><strong>About this demo:</strong> Static snapshot as of <span data-snapshot-as-of>—</span>. Collision rates are Tesla’s October 27, 2026 quarterly report. Cumulative miles are a December 28 reading of Tesla’s public counter. The 25× line is Tesla’s unpublished-baseline critical-intervention claim. Feature list follows the FSD 15.2 release notes. Theme cards are composites, not a live feed. Always supervise FSD (Supervised). Not affiliated with Tesla.</p>
+    <p><strong>About this page:</strong> Static snapshot as of <span data-snapshot-as-of>—</span>. Collision rates are Tesla’s October 27, 2026 quarterly report. The 25× line is Tesla’s unpublished-baseline critical-intervention claim. Feature list follows the FSD 15.2 release notes. Always supervise FSD (Supervised). Not affiliated with Tesla.</p>
     <p>
-      Repo: <a href="https://github.com/bennettwellsnet/teslastreak" class="underline" target="_blank" rel="noopener noreferrer">github.com/bennettwellsnet/teslastreak</a>
-      • Live: <a href="https://bennettwells.net/teslastreak" class="underline">bennettwells.net/teslastreak</a>
-      • Safety report: <a href="https://www.tesla.com/fsd/safety" class="underline" target="_blank" rel="noopener noreferrer">tesla.com/fsd/safety</a>
-      • v15.2 notes: <a href="https://selfdrivingupdates.com/systems/tesla-fsd-supervised/versions/15-2/" class="underline" target="_blank" rel="noopener noreferrer">FSD 15.2</a>
+      <a href="versions.html" class="underline">Version history</a>
+      • <a href="https://github.com/bennettwellsnet/teslastreak" class="underline" target="_blank" rel="noopener noreferrer">Repo</a>
+      • <a href="https://www.tesla.com/fsd/safety" class="underline" target="_blank" rel="noopener noreferrer">Tesla safety report</a>
+      • <a href="https://selfdrivingupdates.com/systems/tesla-fsd-supervised/versions/15-2/" class="underline" target="_blank" rel="noopener noreferrer">FSD 15.2 notes</a>
     </p>
   </div>
 

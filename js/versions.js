@@ -100,6 +100,8 @@ export const releases = [
     dateLabel: 'Nov 11, 2022',
     version: 'v11',
     hardware: 'both',
+    city: 'code',
+    highway: 'code',
     who: 'Early access testers',
     title: 'First single-stack build',
     features: [
@@ -115,6 +117,8 @@ export const releases = [
     version: 'v11.3.2',
     build: '2022.45.11',
     hardware: 'both',
+    city: 'code',
+    highway: 'code',
     who: 'FSD Beta owners in North America',
     title: 'Single stack reaches more testers',
     features: [
@@ -128,6 +132,8 @@ export const releases = [
     dateLabel: 'Apr 17 – Nov 18, 2023',
     version: 'v11.4 – v11.4.8',
     hardware: 'both',
+    city: 'code',
+    highway: 'code',
     who: 'FSD Beta owners',
     title: 'Last v11 line',
     note: 'Refinement builds. No separate headline feature is recorded for each point release.',
@@ -141,6 +147,8 @@ export const releases = [
     version: 'v12.1.2',
     build: '2023.44.30.12',
     hardware: 'both',
+    city: 'network',
+    highway: 'code',
     who: 'Early access, United States',
     title: 'End-to-end city driving',
     features: [
@@ -156,6 +164,8 @@ export const releases = [
     version: 'v12.3',
     build: '2023.44.30.25',
     hardware: 'both',
+    city: 'network',
+    highway: 'code',
     who: 'A select group of U.S. owners',
     title: 'Larger v12 step',
     features: [
@@ -170,6 +180,8 @@ export const releases = [
     version: 'v12.3.3',
     build: '2024.3.10',
     hardware: 'both',
+    city: 'network',
+    highway: 'code',
     who: 'U.S. owners',
     title: 'Renamed FSD (Supervised)',
     features: [
@@ -185,6 +197,8 @@ export const releases = [
     version: 'v12.5',
     build: '2024.20.10',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'code',
     who: 'HW4 first, HW3 later',
     title: 'Highway end-to-end is promised',
     features: [
@@ -200,6 +214,8 @@ export const releases = [
     version: 'v12.5.5',
     build: '2024.32.20',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'Cybertruck early access, United States',
     title: 'Cybertruck gets FSD',
     features: [
@@ -214,6 +230,8 @@ export const releases = [
     version: 'v12.5.6',
     build: '2024.32.30',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4, including Cybertruck',
     title: 'End-to-end highway driving',
     features: [
@@ -229,6 +247,8 @@ export const releases = [
     version: 'v12.6',
     build: '2024.45.25.10',
     hardware: 'hw3',
+    city: 'network',
+    highway: 'network',
     who: 'HW3 Model S, 3, X, and Y',
     title: 'HW3 catches the v12 highway stack',
     features: [
@@ -245,6 +265,8 @@ export const releases = [
     version: 'v13.2',
     build: '2024.39.10',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 early access',
     title: 'v13 starts on HW4',
     features: [
@@ -263,6 +285,8 @@ export const releases = [
     version: 'v13.2.1',
     build: '2024.39.15',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 in the U.S. and Canada',
     title: 'Wide HW4 release',
     features: [
@@ -276,6 +300,8 @@ export const releases = [
     dateLabel: 'Sep 17, 2025',
     version: 'v13.2.9',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 Model 3 and Model Y in Australia and New Zealand',
     title: 'First right-hand-drive public release',
     features: [
@@ -291,6 +317,8 @@ export const releases = [
     version: 'v14.1',
     build: '2025.32.8.5',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 early testers, including some in Canada',
     title: 'Arrival Options',
     features: [
@@ -308,6 +336,8 @@ export const releases = [
     version: 'v14.2',
     build: '2025.38.9.5',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 early testers, including Cybertruck',
     title: 'Sharper vision encoder',
     features: [
@@ -323,6 +353,8 @@ export const releases = [
     version: 'v14.3',
     build: '2026.2.9.6',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4, including Cybertruck',
     title: 'Faster runtime',
     claim: true,
@@ -340,6 +372,8 @@ export const releases = [
     dateLabel: 'Apr 22, 2026',
     version: 'v14.3.2',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4. The shared model is not on Cybertruck in this build.',
     title: 'One model for Summon, FSD, and Robotaxi',
     features: [
@@ -355,6 +389,8 @@ export const releases = [
     version: 'v14 Lite',
     build: '2026.20.5.1',
     hardware: 'hw3',
+    city: 'network',
+    highway: 'network',
     who: 'HW3 Model 3 and Model Y, early access',
     title: 'HW3 leaves v12',
     features: [
@@ -371,6 +407,8 @@ export const releases = [
     version: 'v14 Lite',
     build: '2026.20.6.10',
     hardware: 'hw3',
+    city: 'network',
+    highway: 'network',
     who: 'HW3 in the U.S. and Canada',
     title: 'Streak counter',
     features: [
@@ -387,6 +425,8 @@ export const releases = [
     version: 'v14.3.9',
     build: '2026.27.6',
     hardware: 'both',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 public release, and HW3 Lite the same day',
     title: 'Automatic collision avoidance',
     features: [
@@ -402,6 +442,8 @@ export const releases = [
     version: 'v15.0.1',
     build: '2026.38.6.11',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'First wave, HW4 Model Y',
     title: 'v15 starts',
     claim: true,
@@ -423,6 +465,8 @@ export const releases = [
     version: 'v15.1.1',
     build: '2026.44.25.6',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'HW4 Model Y first, then Model 3 and Cybertruck',
     title: 'Home Garage',
     features: [
@@ -439,6 +483,8 @@ export const releases = [
     version: 'v15.2',
     build: '2026.44.25.15',
     hardware: 'hw4',
+    city: 'network',
+    highway: 'network',
     who: 'Early HW4 in the U.S. and Canada: Model S, 3, Y, and Cybertruck',
     title: 'Tap to Go and Grok',
     features: [

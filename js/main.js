@@ -1,14 +1,4 @@
-import { initSimulator } from './simulator.js';
-import { initFeed } from './feed.js';
-import { initChecklist } from './checklist.js';
-import {
-  snapshotMeta,
-  companyStats,
-  communityStats,
-  v15Claim,
-  v15Features,
-  getRandomTip,
-} from './stats.js';
+import { snapshotMeta, companyStats, v15Claim, v15Features } from './stats.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -66,12 +56,8 @@ function initSnapshotBanner() {
 
 function initStats() {
   const companyEl = document.getElementById('company-stats');
-  const communityEl = document.getElementById('community-stats');
   if (companyEl) {
     companyEl.innerHTML = companyStats.map((stat) => renderStatCard(stat, 'text-sky-400')).join('');
-  }
-  if (communityEl) {
-    communityEl.innerHTML = communityStats.map((stat) => renderStatCard(stat, 'text-emerald-400')).join('');
   }
   document.querySelectorAll('[data-snapshot-as-of]').forEach((node) => {
     node.textContent = snapshotMeta.asOfLabel;
@@ -122,14 +108,6 @@ function init() {
   initSnapshotBanner();
   initStats();
   initV15();
-  initSimulator();
-  initFeed();
-  initChecklist();
-
-  const heroTip = document.getElementById('hero-tip');
-  if (heroTip) {
-    heroTip.textContent = `Safety-first: “${getRandomTip()}”`;
-  }
 }
 
 if (document.readyState === 'loading') {

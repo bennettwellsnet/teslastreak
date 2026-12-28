@@ -1,6 +1,5 @@
-/** Curated FSD streak stats (illustrative demo data).
- *  Company crash rates, the live mileage counter, and the FSD 15 intervention claim
- *  are different numbers. They stay labeled that way.
+/** Quarterly crash rates and the FSD 15 intervention claim.
+ *  They are different numbers and stay labeled that way.
  *  Snapshot 2026-12-28. Not affiliated with Tesla. Always supervise FSD (Supervised).
  */
 
@@ -9,31 +8,18 @@ export const snapshotMeta = {
   asOfLabel: 'December 28, 2026',
   kind: 'Static snapshot',
   honesty:
-    'Curated demo snapshot, not a live X feed and not an official Tesla product. Crash rates are Tesla’s latest quarterly Vehicle Safety Report. Cumulative miles are a reading of Tesla’s public counter. The FSD 15 “25×” line is Tesla’s critical-intervention claim and has no published baseline. Streak miles are owner-reported.',
+    'Crash rates are Tesla’s latest quarterly Vehicle Safety Report. The running mileage counter stays on Tesla’s own page, because a copied total goes stale. The FSD 15 “25×” line is Tesla’s critical-intervention claim and has no published baseline.',
   caveatsTitle: 'How to read these numbers',
   caveats: [
     'Crash rates and intervention rates are not the same. A major collision is an airbag or other non-reversible restraint. A critical intervention is a driver takeover Tesla has not defined in public.',
     'The 25× figure is a ratio with no published starting rate, no definition, and no test conditions. Multiplying a crowdsourced v14 interval by 25 is a hypothetical, not a v15 measurement.',
     'Tesla counts a collision as FSD if the system was on at any point in the five seconds before impact, and does not assign fault. The U.S. average is Tesla’s estimate.',
-    'Community streak miles are self-reported. Long streaks are not a typical daily result. Parking and work zones still produce takeovers.',
     'FSD (Supervised) needs an attentive driver who is ready to intervene. A lower intervention rate is not permission to look away.',
   ],
 };
 
 /** Tesla / company-published framing. Crash rates stay separate from the v15 intervention claim. */
 export const companyStats = [
-  {
-    id: 'fleet',
-    label: 'Cumulative FSD miles',
-    value: '19.5B',
-    detail:
-      'About 19.53 billion cumulative FSD (Supervised) miles on Tesla’s public counter on Dec 28, 2026, including about 7.8 billion city miles. Excludes China. The counter was adding roughly 45 million miles a day through late December.',
-    source: 'Tesla Vehicle Safety Report counter',
-    sourceUrl: 'https://www.tesla.com/fsd/safety',
-    asOf: '2026-12-28',
-    caveat:
-      'A reading of Tesla’s live counter, which estimates pace. It is not the rolling 12-month collision window (that window was about 9.48 billion miles in the October rate update).',
-  },
   {
     id: 'major',
     label: 'Miles / major collision',
@@ -186,131 +172,3 @@ export const v15Features = [
     limit: 'Fewer nags is not fewer times you should take over. Sunglasses do not make supervision optional.',
   },
 ];
-
-export const communityStats = [
-  {
-    id: 'longest',
-    label: 'Longest reported streak',
-    value: '20,000+ mi',
-    detail:
-      'Community-reported intervention-free miles under FSD (Supervised). Public 20,000-mile posts predate the wide v15 rollout, so this is not a v15 measurement.',
-    source: 'Owner / community reporting',
-    sourceUrl: null,
-    asOf: '2026-08',
-    caveat: 'Not Tesla-certified. “Intervention” definitions differ. Not a typical result.',
-  },
-  {
-    id: 'heavy',
-    label: 'Heavy FSD users',
-    value: '95%+ auto',
-    detail: 'Pattern described by long-streak owners: most daily miles on FSD when conditions allow.',
-    source: 'Community anecdotes',
-    sourceUrl: null,
-    asOf: '2026-08',
-    caveat: 'Selection bias. People who post long streaks are not a random sample. Early v15 install counts are too small to replace this.',
-  },
-  {
-    id: 'killers',
-    label: 'Common streak breakers',
-    value: 'Parking + work zones',
-    detail:
-      'Lots, garages, and Superchargers still lead owner reports. v15 aims at that with parking history, Tap to Go, and Home Garage. Cones and flaggers do not have a “solved” claim.',
-    source: 'Community themes, read against the v15 notes',
-    sourceUrl: null,
-    asOf: '2026-12',
-    caveat: 'Qualitative. Not a fleet telemetry export.',
-  },
-  {
-    id: 'mindset',
-    label: 'Community consensus',
-    value: 'Safety > streak',
-    detail:
-      'The streak is a metric. A 25× claim does not change the rule: intervene when you should, including when a new feature is supposed to handle it.',
-    source: 'Repeated owner guidance',
-    sourceUrl: null,
-    asOf: '2026-12',
-    caveat: 'A healthy norm. It is not a substitute for judgment behind the wheel.',
-  },
-];
-
-export const fsdStats = {
-  longestStreak: communityStats[0].value,
-  avgAutonomous: communityStats[1].value,
-  safetyMultiplier: companyStats[2].value,
-  realWorldMiles: companyStats[1].value,
-  fleetMiles: companyStats[0].value,
-  streakNote: companyStats[3].detail,
-};
-
-export const commonTips = [
-  'On v15, use Tap to Go or your parking history. If the spot is wrong, take over anyway',
-  'Let school-zone and speed-camera slowdowns happen. Do not cancel them to save a streak',
-  'Bike Rack Mode when a hitch rack is on. The car will pull over and will not reverse',
-  'Work zones are still manual. Debris and standing-water detection do not cover cones and flaggers',
-  'If Reality View’s plan disagrees with the road, intervene. The picture is not a promise',
-  'The 25× line has no published baseline. It is not permission to look away',
-  'Use the in-car feedback control so a real intervention becomes training signal',
-];
-
-export const examplePosts = [
-  {
-    user: 'Release notes',
-    date: '2026-12-25',
-    likes: 'source',
-    highlight: 'v15.2',
-    text: 'FSD (Supervised) 15.2 adds Tap to Go and Grok route control on top of the v15 network: a new vision encoder, Reality View, learned routing, parking history, hazard detection, and speed-camera slowdown. HW4, early access.',
-  },
-  {
-    user: 'Claim check',
-    date: '2026-11',
-    likes: 'source',
-    highlight: '25× has no baseline',
-    text: 'Tesla says the vision encoder improves the critical intervention rate by 25×. It does not publish the old rate, the new rate, or what counts as critical. Crowdsourced v14 trackers sat around 1,000–1,400 miles between critical interventions. Times 25 is a hypothetical, not a v15 measurement.',
-  },
-  {
-    user: 'Owner composite',
-    date: '2026-12',
-    likes: 'theme',
-    highlight: 'Tap to Go',
-    text: 'Parking lots are still where streaks die. v15.2 lets you tap a spot in Reality View under 15 mph instead of fighting the car, and a holographic car shows which way it will face. If it picks the wrong stall, take over. The counter can reset.',
-  },
-  {
-    user: 'Owner composite',
-    date: '2026-12',
-    likes: 'theme',
-    highlight: 'Speed cameras',
-    text: 'Speed Camera Slowdown is doing the thing people used to brake for. Cancel twice at one camera and it saves that spot. Canceling every camera to keep a smooth streak is the old gamification trap.',
-  },
-  {
-    user: 'Owner composite',
-    date: '2026-12',
-    likes: 'theme',
-    highlight: 'Bike Rack Mode',
-    text: 'A hitch rack used to mean no FSD, or constant backup warnings. Bike Rack Mode pulls over near the destination and does not reverse. Autopark and Summon stay off while it is on.',
-  },
-  {
-    user: 'Owner composite',
-    date: '2026-12',
-    likes: 'theme',
-    highlight: 'Work zones',
-    text: 'Potholes, chains, and standing water are in the v15 detection list. Cones, flaggers, and a lane that moved overnight are not a solved problem. Manual through the work zone is still the smart takeover.',
-  },
-  {
-    user: 'Fleet counter',
-    date: '2026-12-28',
-    likes: 'source',
-    highlight: '19.5B miles',
-    text: 'Tesla’s public FSD counter is around 19.5 billion cumulative miles, about 7.8 billion of them on city streets. That is exposure, not an intervention rate. The quarterly crash chart is still the October update: about 6.0 million miles per major collision.',
-  },
-  {
-    user: 'Owner composite',
-    date: '2026-12',
-    likes: 'theme',
-    highlight: 'Safety first',
-    text: 'A short streak with an early takeover beats a long streak you protected by waiting. Reality View shows the plan so you can correct it sooner. It does not make hesitation safer.',
-  },
-];
-
-export function getRandomTip() {
-  return commonTips[Math.floor(Math.random() * commonTips.length)];
-}
